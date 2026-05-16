@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yehen De Silva | Cybersecurity Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0f1e;
+      --panel: rgba(11, 18, 33, 0.88);
+      --text: #e8f7ff;
+      --muted: #8da1b8;
+      --cyan: #00f5ff;
+      --green: #39ff14;
+      --shadow: 0 0 40px rgba(0, 245, 255, 0.08);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(0,245,255,0.06), transparent 18%),
+        linear-gradient(180deg, #09101f 0%, #05080f 100%);
+      color: var(--text);
+      font-family: 'Fira Code', monospace;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,245,255,0.05), transparent 20%, transparent 80%, rgba(57,255,20,0.04));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 24px 40px;
+    }
+
+    header {
+      position: relative;
+      min-height: 100vh;
+      padding: 36px 24px 48px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 15%, rgba(0,245,255,0.18), transparent 15%),
+        radial-gradient(circle at 85% 10%, rgba(57,255,20,0.12), transparent 16%),
+        linear-gradient(180deg, rgba(9, 16, 31, 0.8), rgba(5, 8, 15, 0.95));
+      z-index: 0;
+    }
+
+    .matrix {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(to bottom, rgba(0,255,255,0.12) 1px, transparent 1px),
+        linear-gradient(to right, rgba(57,255,20,0.08) 1px, transparent 1px);
+      background-size: 2rem 2rem, 2rem 2rem;
+      animation: drift 18s linear infinite;
+    }
+
+    @keyframes drift {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: -120px 120px, 120px -120px; }
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 920px;
+      padding: 40px 42px;
+      border: 1px solid rgba(0,245,255,0.18);
+      background: rgba(6, 12, 22, 0.85);
+      border-radius: 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03), var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card h1 {
+      font-size: clamp(2.9rem, 4vw, 4.4rem);
+      margin-bottom: 12px;
+      letter-spacing: -0.03em;
+      color: #f8feff;
+    }
+
+    .hero-card p {
+      max-width: 820px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      font-family: 'Share Tech Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--cyan);
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 26px;
+      color: #c5eefd;
+    }
+
+    .typing {
+      color: var(--cyan);
+      font-family: 'Share Tech Mono', monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid var(--cyan);
+      animation: blinkCaret 0.8s infinite;
+    }
+
+    @keyframes blinkCaret {
+      0%, 100% { border-color: transparent; }
+      50% { border-color: var(--cyan); }
+    }
+
+    .social-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: rgba(0,245,255,0.08);
+      border: 1px solid rgba(0,245,255,0.14);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-3px);
+      background: rgba(0,245,255,0.18);
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    .section {
+      margin-top: 48px;
+      padding: 36px 0;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 2vw, 2.2rem);
+      color: #ecf8ff;
+    }
+
+    .section-header span {
+      min-width: 8px;
+      min-height: 8px;
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 18px rgba(0,245,255,0.4);
+    }
+
+    .content-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(0,245,255,0.12);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      margin-bottom: 16px;
+      color: #f4fdff;
+      font-size: 1.08rem;
+    }
+
+    .panel p,
+    .panel li {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .bio {
+      display: grid;
+      gap: 20px;
+      font-size: 0.98rem;
+      max-width: 840px;
+    }
+
+    .bio p {
+      font-size: 1rem;
+    }
+
+    .badge-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .badge {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(0,245,255,0.08);
+      border: 1px solid rgba(0,245,255,0.14);
+      color: #d7ffff;
+      font-size: 0.93rem;
+      box-shadow: inset 0 0 16px rgba(0,245,255,0.08);
+      transition: transform 0.22s ease;
+    }
+
+    .badge:hover {
+      transform: translateY(-1px);
+    }
+
+    .skills-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .skill-panel {
+      padding: 24px;
+      background: rgba(6, 12, 22, 0.95);
+      border: 1px solid rgba(57,255,20,0.12);
+      border-radius: 24px;
+    }
+
+    .skill-panel ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .skill-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(0,245,255,0.03);
+      border: 1px solid rgba(0,245,255,0.06);
+      color: #d9f8ff;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0,245,255,0.2);
+    }
+
+    .skill-icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(3,7,12,0.6);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .skill-icon img {
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(0,245,255,0.06));
+    }
+
+    .skill-item strong {
+      display: block;
+      color: #f1fcff;
+      line-height: 1.15;
+      font-size: 0.98rem;
+    }
+
+    .skill-note {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .platform-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.03);
+    }
+
+    .platform-icon img { width: 80%; height: 80%; object-fit: contain; }
+
+    .platform-icon.thm img { filter: drop-shadow(0 8px 18px rgba(0,245,255,0.08)); }
+    .platform-icon.htb img { filter: drop-shadow(0 8px 18px rgba(57,255,20,0.06)); }
+    .platform-icon.cna img { filter: drop-shadow(0 8px 18px rgba(0,245,255,0.04)); }
+
+    .cert-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .cert-card,
+    .project-card,
+    .timeline-card {
+      background: rgba(6, 12, 22, 0.94);
+      border: 1px solid rgba(0,245,255,0.12);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .cert-card:hover,
+    .project-card:hover,
+    .timeline-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,245,255,0.28);
+      box-shadow: 0 30px 80px rgba(0, 245, 255, 0.12);
+    }
+
+    .cert-card h4,
+    .project-card h4,
+    .timeline-card h4 {
+      margin-bottom: 10px;
+      color: #f8ffff;
+      font-size: 1.05rem;
+    }
+
+    .cert-card small,
+    .project-card small,
+    .timeline-card small {
+      color: var(--cyan);
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .cert-card a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .platforms {
+      display: grid;
+      gap: 14px;
+    }
+
+    .platform-item {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(0,245,255,0.04);
+      border: 1px solid rgba(0,245,255,0.1);
+    }
+
+    .platform-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(0,245,255,0.12);
+      color: var(--cyan);
+      font-size: 1.2rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.92rem;
+    }
+
+    .timeline-line {
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--cyan), var(--green));
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+    }
+
+    .timeline-wrapper {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline-bullet {
+      position: absolute;
+      top: 2px;
+      left: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 16px rgba(0,245,255,0.4);
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .contact-item {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(0,0,0,0.18);
+      border: 1px solid rgba(57,255,20,0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .contact-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #f8ffff;
+    }
+
+    .contact-item a {
+      color: var(--cyan);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    footer {
+      padding: 24px 0 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-card {
+        padding: 28px;
+      }
+      header {
+        padding-top: 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page-wrap {
+        padding: 18px 18px 30px;
+      }
+      .section {
+        padding-top: 28px;
+      }
+      .hero-card h1 {
+        font-size: 2.8rem;
+      }
+      nav {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-card {
+        border-radius: 20px;
+      }
+      .hero-card p,
+      .panel p,
+      .project-card p,
+      .cert-card p { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header>
+      <div class="hero-bg"></div>
+      <div class="matrix"></div>
+      <div class="hero-card" id="hero-card">
+        <h1>Yehen De Silva</h1>
+        <p class="tagline">Cybersecurity Undergraduate | Aspiring Security Analyst</p>
+        <div class="tagline">
+          <div class="typing" id="typing"></div>
+        </div>
+        <p>Motivated cybersecurity student at SLIIT, passionate about ethical hacking, network security, and secure software development. Open to remote work under UK hours, ready to join a security-driven team.</p>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/yehen-de-silva/" target="_blank" rel="noreferrer">
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://www.instagram.com/yehens.desilva/" target="_blank" rel="noreferrer">
+            <span>Instagram</span>
+          </a>
+          <a href="mailto:yehens.desilva@gmail.com">
+            <span>Email</span>
+          </a>
+        </div>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="section" id="about">
+      <div class="section-header"><span></span><h2>About</h2></div>
+      <div class="bio panel">
+        <p>I'm a cybersecurity undergraduate at SLIIT with an appetite for ethical hacking, security research, and resilient software engineering. I enjoy securing systems, investigating vulnerabilities, and building practical knowledge in network defense.</p>
+        <p>My focus is on practical security fundamentals, secure code practices, and contributing to teams with a strong communication mindset. I am available for remote roles aligned with UK working hours.</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-header"><span></span><h2>Skills</h2></div>
+      <div class="skills-grid">
+        <div class="skill-panel">
+          <h3>Cybersecurity & Network</h3>
+          <ul class="skill-list">
+            <li class="skill-item"><div class="skill-icon"><img src="images/cia.png" alt="CIA"></div><div><strong>Cybersecurity Fundamentals</strong><span class="skill-note">CIA Triad</span></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/web-security.png" alt="Web"></div><div><strong>HTTPS & Web Security Basics</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/socket.png" alt="Socket"></div><div><strong>Socket Programming</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/mysql.png" alt="MySQL"></div><div><strong>MySQL & Database Concepts</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/secure-design.png" alt="Secure"></div><div><strong>Secure System Design</strong></div></li>
+          </ul>
+        </div>
+        <div class="skill-panel">
+          <h3>Development</h3>
+          <ul class="skill-list">
+            <li class="skill-item"><div class="skill-icon"><img src="images/java-python-js.png" alt="Java Python JS"></div><div><strong>Java, Python, JavaScript</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/spring.png" alt="Spring Boot"></div><div><strong>Spring Boot</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/crud.png" alt="CRUD"></div><div><strong>CRUD Operations</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/oop.png" alt="OOP"></div><div><strong>Object-Oriented Programming</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/html-css.png" alt="HTML CSS"></div><div><strong>HTML, CSS</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="C:\Users\YEHEN\Desktop\Yehen\images\c.png" alt="C"></div><div><strong>C Programming</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/fullstack.png" alt="Full Stack"></div><div><strong>Front-End & Back-End Development</strong></div></li>
+          </ul>
+        </div>
+        <div class="skill-panel">
+          <h3>Professional Strengths</h3>
+          <ul class="skill-list">
+            <li class="skill-item"><div class="skill-icon"><img src="images/problem-solving.png" alt="Problem"></div><div><strong>Problem Solving</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/team.png" alt="Team"></div><div><strong>Team Collaboration</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/communication.png" alt="Communication"></div><div><strong>Communication</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/continuous-learning.png" alt="Learning"></div><div><strong>Continuous Learning</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/git.png" alt="Git"></div><div><strong>Version Control</strong></div></li>
+            <li class="skill-item"><div class="skill-icon"><img src="images/linux.png" alt="Linux"></div><div><strong>Linux Shell</strong></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="certifications">
+      <div class="section-header"><span></span><h2>Certifications</h2></div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <h4>Introduction to Cybersecurity</h4>
+          <small>Cisco Networking Academy — Jan 2026</small>
+          <p>Completed Cisco's foundation-level cybersecurity certification with a focus on secure network principles and threat awareness.</p>
+          <a href="https://www.credly.com/" target="_blank" rel="noreferrer">View Credly Badge</a>
+        </div>
+        <div class="cert-card platforms">
+          <div class="platform-item">
+            <div class="platform-icon thm"><img src="images/tryhackme.png" alt="TryHackMe"></div>
+            <div>
+              <strong>TryHackMe</strong>
+              <p>Hands-on cybersecurity labs for practical penetration testing and defensive skills.</p>
+            </div>
+          </div>
+          <div class="platform-item">
+            <div class="platform-icon htb"><img src="images/hackthebox.png" alt="Hack The Box"></div>
+            <div>
+              <strong>Hack The Box</strong>
+              <p>Active machine-based learning for network exploitation and vulnerability discovery.</p>
+            </div>
+          </div>
+          <div class="platform-item">
+            <div class="platform-icon cna"><img src="images/cisco.png" alt="Cisco NetAcad"></div>
+            <div>
+              <strong>Cisco Networking Academy</strong>
+              <p>Structured networking and security coursework from Cisco Networking Academy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-header"><span></span><h2>Projects</h2></div>
+      <div class="cert-grid">
+        <div class="project-card">
+          <h4>Secure Client-Server Communication System</h4>
+          <small>TCP socket programming, multi-threaded server, encrypted communication</small>
+          <p>Designed a secure system for client-server messaging using socket communication, thread-safe server handling, and encryption for data confidentiality.</p>
+        </div>
+        <div class="project-card">
+          <h4>Web-Based Diet Planning & Health Check-Up System</h4>
+          <small>Java, Spring Boot, MySQL, secure CRUD, input validation</small>
+          <p>Built a web application with secure data handling, backend validation, and health-focused features backed by Spring Boot.</p>
+        </div>
+        <div class="project-card">
+          <h4>Student Course Registration System</h4>
+          <small>OOP, access control, backend validation, team collaboration</small>
+          <p>Developed a registration system with role-based access, secure validation workflows, and collaborative project delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-header"><span></span><h2>Education</h2></div>
+      <div class="timeline">
+        <div class="timeline-wrapper">
+          <div class="timeline-line"></div>
+          <div class="timeline-card">
+            <div class="timeline-bullet"></div>
+            <div class="timeline-date">2024–Present</div>
+            <h4>BSc (Hons) IT – Cybersecurity</h4>
+            <p>SLIIT</p>
+          </div>
+        </div>
+        <div class="timeline-wrapper">
+          <div class="timeline-card">
+            <div class="timeline-bullet"></div>
+            <div class="timeline-date">A/Levels</div>
+            <h4>H/ Debarawewa Central College</h4>
+            <p>Completed advanced secondary education preparing for IT and security studies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-header"><span></span><h2>Contact</h2></div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <strong>Email</strong>
+          <a href="mailto:yehens.desilva@gmail.com">yehens.desilva@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <strong>Phone</strong>
+          <a href="tel:+94761446925">+94 76 144 6925</a>
+        </div>
+        <div class="contact-item">
+          <strong>Location</strong>
+          <p>Kaduwela, Sri Lanka</p>
+        </div>
+        <div class="contact-item">
+          <strong>LinkedIn</strong>
+          <a href="https://www.linkedin.com/in/yehen-de-silva/" target="_blank" rel="noreferrer">linkedin.com/in/yehen-de-silva</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Designed with a cyber-inspired terminal aesthetic for Yehen De Silva.</p>
+    </footer>
+  </div>
+
+  <!--
+    Place the provided icons inside an `images/` folder next to this file.
+    Expected filenames (examples):
+    - tryhackme.png
+    - hackthebox.png
+    - cisco.png
+    - cia.png
+    - web-security.png
+    - socket.png
+    - mysql.png
+    - secure-design.png
+    - java-python-js.png
+    - spring.png
+    - crud.png
+    - oop.png
+    - html-css.png
+    - c.png
+    - fullstack.png
+    - problem-solving.png
+    - team.png
+    - communication.png
+    - continuous-learning.png
+    - git.png
+    - linux.png
+  -->
+
+  <script>
+    const phrases = [
+      'Ethical Hacker in Training',
+      'Secure Code Advocate',
+      'Network Security Enthusiast'
+    ];
+    const typingElement = document.getElementById('typing');
+    let phraseIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
+
+    function updateTyping() {
+      const current = phrases[phraseIndex];
+      if (!deleting) {
+        typingElement.textContent = current.slice(0, characterIndex + 1);
+        characterIndex++;
+        if (characterIndex === current.length) {
+          deleting = true;
+          setTimeout(updateTyping, 1700);
+          return;
+        }
+      } else {
+        typingElement.textContent = current.slice(0, characterIndex - 1);
+        characterIndex--;
+        if (characterIndex === 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+      }
+      setTimeout(updateTyping, deleting ? 80 : 90);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateTyping();
+      const sections = document.querySelectorAll('.section');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.2 });
+      sections.forEach(section => observer.observe(section));
+    });
+  </script>
+</body>
+</html>
